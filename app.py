@@ -207,7 +207,7 @@ def delivery():
     c[1].metric("Cost of doing nothing", ui.eur(table["hold"]["cost"]))
     c[2].metric("Best response", RESPONSES[choice][0], None if choice == "hold" else f"{ui.eur(table[choice]['cost'])} expected", delta_color="off", delta_arrow="off")
     st.markdown("The stock absorbs this. Claim the money back, but do not change the plan." if choice == "hold" else "The stock does not absorb this. Order the replacement and use the response above.")
-    st.markdown(f'<p class="note">The loss is treated as {days} days without supply from {supplier}. The report arrives in the link, so it is checked like any other input. Back to <a href="{DOCK}">Dock Witness</a>.</p>', unsafe_allow_html=True)
+    st.markdown(f'<p class="note">The loss is treated as {days} day{'s' * (days != 1)} without supply from {supplier}. The report arrives in the link, so it is checked like any other input. Back to <a href="{DOCK}">Dock Witness</a>.</p>', unsafe_allow_html=True)
 
 
 def how():
