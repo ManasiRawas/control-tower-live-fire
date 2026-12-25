@@ -1,0 +1,10 @@
+streamlit>=1.50
+plotly>=6
+pandas>=2.2
+numpy>=2
+pyarrow>=17
+pyyaml>=6
+fastapi>=0.115
+httpx>=0.27
+pydantic>=2.8
+google-genai>=1.30

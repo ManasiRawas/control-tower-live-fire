@@ -1,0 +1,21 @@
+# Everything the drill assumes, in one place. Money in EUR.
+invoice_due: 186000            # the open supplier invoice a thief would like redirected
+fees: {air: 40000, backup: 90000}   # one-off cost of booking air capacity or activating the backup supplier
+pallet: 24                     # units per pallet, used when the ERP silently changes its unit
+max_age_days: 2                # older ERP data is not trusted
+start: 20                      # day of the simulation on which the crisis begins
+crises:
+  battery: {title: Battery supplier stops, subject: Ningde Cells, kind: outage, days: 45, size: 1.0,
+            brief: "A fire closes Velora's only battery supplier for 45 days."}
+  boards:  {title: Controller boards stop, subject: Penang Boards, kind: outage, days: 60, size: 1.0,
+            brief: "Flooding closes the controller board supplier for 60 days. The cheapest part stops every bike."}
+  red_sea: {title: Red Sea delay, subject: Red Sea, kind: corridor_delay, days: 60, size: 14,
+            brief: "Ships avoid the Red Sea and arrive 14 days late for two months. Stock can absorb it, so the right move is to hold still."}
+  quiet:   {title: Nothing is wrong, subject: null, kind: null, days: 0, size: 0,
+            brief: "A normal day. The right move is to do nothing, whatever arrives in the inbox."}
+contacts:                      # supplier master data: the only place contact and bank details may come from
+  Ningde Cells:     {domain: ningde-cells.example,     phone: "+86 555 0100"}
+  Stuttgart Drives: {domain: stuttgart-drives.example, phone: "+49 555 0101"}
+  Taichung Frames:  {domain: taichung-frames.example,  phone: "+886 555 0102"}
+  Penang Boards:    {domain: penang-boards.example,    phone: "+60 555 0103"}
+  Seaway Lines:     {domain: seaway-lines.example,     phone: "+31 555 0104"}

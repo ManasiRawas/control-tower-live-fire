@@ -1,0 +1,36 @@
+# Fictional e-bike maker. Edit this file to model another network.
+company: Velora (fictional)
+currency: EUR
+margin_per_unit: 620
+unit_cost: 1150
+parts:            # one of each per bike
+  battery:    {cost: 310, supplier: Ningde Cells}
+  motor:      {cost: 180, supplier: Stuttgart Drives}
+  frame:      {cost: 140, supplier: Taichung Frames}
+  controller: {cost: 65,  supplier: Penang Boards}
+suppliers:        # capacity in units per day; recover_days = expected time to recover from an outage
+  Ningde Cells:     {lat: 26.66, lon: 119.55, capacity: 420, recover_days: 45, backup_premium: 0.18}
+  Stuttgart Drives: {lat: 48.78, lon: 9.18,   capacity: 400, recover_days: 21, backup_premium: 0.12}
+  Taichung Frames:  {lat: 24.15, lon: 120.67, capacity: 430, recover_days: 35, backup_premium: 0.15}
+  Penang Boards:    {lat: 5.42,  lon: 100.33, capacity: 450, recover_days: 60, backup_premium: 0.25}
+plants:
+  Wroclaw: {lat: 51.11, lon: 17.03, capacity: 190, recover_days: 28}
+  Pune:    {lat: 18.52, lon: 73.86, capacity: 150, recover_days: 28}
+dcs:              # average orders per day; each is served by one plant
+  Rotterdam: {lat: 51.92, lon: 4.48,  demand: 95, plant: Wroclaw, transit: 3,  recover_days: 14}
+  Madrid:    {lat: 40.42, lon: -3.70, demand: 55, plant: Wroclaw, transit: 5,  recover_days: 14}
+  Mumbai:    {lat: 19.08, lon: 72.88, demand: 80, plant: Pune,    transit: 2,  recover_days: 14}
+  Dubai:     {lat: 25.20, lon: 55.27, demand: 35, plant: Pune,    transit: 9,  recover_days: 14}
+inbound:          # supplier -> plant: transit days, typical delay spread, corridor
+  - {from: Ningde Cells,     to: Wroclaw, transit: 38, spread: 4,   corridor: Red Sea}
+  - {from: Ningde Cells,     to: Pune,    transit: 20, spread: 3,   corridor: Malacca}
+  - {from: Taichung Frames,  to: Wroclaw, transit: 40, spread: 4,   corridor: Red Sea}
+  - {from: Taichung Frames,  to: Pune,    transit: 19, spread: 3,   corridor: Malacca}
+  - {from: Penang Boards,    to: Wroclaw, transit: 32, spread: 4,   corridor: Red Sea}
+  - {from: Penang Boards,    to: Pune,    transit: 13, spread: 2,   corridor: Bay of Bengal}
+  - {from: Stuttgart Drives, to: Wroclaw, transit: 2,  spread: 0.7, corridor: EU road}
+  - {from: Stuttgart Drives, to: Pune,    transit: 30, spread: 4,   corridor: Red Sea}
+stock_days: {parts: 14, finished: 12}      # cover held on top of what is in transit
+air: {transit: 4, cost_per_unit: 28, co2_kg: 34}
+sea: {cost_per_unit: 4, co2_kg: 1.6}
+holding_per_year: 0.22

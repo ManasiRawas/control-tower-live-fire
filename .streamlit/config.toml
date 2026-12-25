@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#1d4f91"
+backgroundColor = "#eceeed"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#15191b"
+borderColor = "#c3c9c8"
+baseRadius = "2px"
+font = "'Barlow':https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap, sans-serif"
+headingFont = "'Barlow Condensed':https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap, sans-serif"
+
+[browser]
+gatherUsageStats = false
+
+[runner]
+magicEnabled = false
